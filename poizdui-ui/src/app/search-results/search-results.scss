@@ -1,0 +1,15 @@
+.results-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trains-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+

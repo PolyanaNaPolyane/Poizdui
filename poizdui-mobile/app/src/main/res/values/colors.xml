@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base colors -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Primary brand colors -->
+    <color name="primary_blue">#020077</color>
+    <color name="secondary_blue">#020062</color>
+
+    <!-- Accent -->
+    <color name="accent_yellow">#ffff00</color>
+
+    <!-- Neutral colors -->
+    <color name="dark_gray">#333333</color>
+    <color name="medium_gray">#797979</color>
+    <color name="light_gray">#EDEDED</color>
+
+    <!-- Backgrounds -->
+    <color name="card_white">#F8F8F8</color>
+    <color name="background_blue">#020077</color>
+
+    <!-- States -->
+    <color name="success_green">#B6E87A</color>
+    <color name="warning_orange">#F4A940</color>
+
+</resources>

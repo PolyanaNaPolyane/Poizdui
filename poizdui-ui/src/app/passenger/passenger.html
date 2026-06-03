@@ -1,0 +1,126 @@
+<div class="passenger-page">
+  <app-stepper [activeStep]="paymentSuccess ? 3 : 2" />
+
+  @if (paymentSuccess) {
+    <div class="success-section">
+      <div class="success-header">
+        <span class="success-icon">✓</span>
+        <div>
+          <strong>Оплату успішно завершено!</strong>
+          <p>Ваш квиток заброньовано. Переходимо на головну сторінку…</p>
+        </div>
+      </div>
+    </div>
+    <div class="confirmed-card-offscreen">
+      <app-ticket-card
+        id="confirmed-ticket-card"
+        [ticket]="confirmedTicketData"
+        [qrCode]="confirmedQrCode"
+        [showActions]="false"
+      />
+    </div>
+  }
+
+  @if (!paymentSuccess) {
+    <div class="page-grid">
+      <div class="card passenger-form-card">
+        <h2 class="card-title">Дані пасажира</h2>
+
+        <form [formGroup]="passengerForm" class="form-fields">
+          <div class="form-field-wrap">
+            <div class="form-field" [class.field-error]="formSubmitted && firstNameCtrl.invalid">
+              <label class="field-label">Ім'я</label>
+              <input class="field-input" type="text" formControlName="firstName" autocomplete="given-name" />
+            </div>
+            @if (formSubmitted && firstNameCtrl.invalid) {
+              <p class="field-error-msg">
+                @if (firstNameCtrl.hasError('required')) { Введіть ім'я. }
+                @else if (firstNameCtrl.hasError('minlength')) { Мінімум 2 символи. }
+              </p>
+            }
+          </div>
+
+          <div class="form-field-wrap">
+            <div class="form-field" [class.field-error]="formSubmitted && lastNameCtrl.invalid">
+              <label class="field-label">Прізвище</label>
+              <input class="field-input" type="text" formControlName="lastName" autocomplete="family-name" />
+            </div>
+            @if (formSubmitted && lastNameCtrl.invalid) {
+              <p class="field-error-msg">
+                @if (lastNameCtrl.hasError('required')) { Введіть прізвище. }
+                @else if (lastNameCtrl.hasError('minlength')) { Мінімум 2 символи. }
+              </p>
+            }
+          </div>
+
+          <div class="form-field-wrap">
+            <div class="form-field" [class.field-error]="formSubmitted && emailCtrl.invalid">
+              <label class="field-label">Електронна пошта</label>
+              <input class="field-input" type="email" formControlName="email" autocomplete="email" />
+            </div>
+            @if (formSubmitted && emailCtrl.invalid) {
+              <p class="field-error-msg">
+                @if (emailCtrl.hasError('required')) { Введіть email. }
+                @else if (emailCtrl.hasError('email')) { Невірний формат email. }
+              </p>
+            }
+          </div>
+        </form>
+      </div>
+
+      <div class="card ticket-info-card">
+        <h2 class="card-title">Інформація про квиток</h2>
+
+        <div class="info-rows">
+          <div class="info-row">
+            <span class="info-label">Маршрут</span>
+            <span class="info-value">{{ from }} — {{ to }}</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Поїзд</span>
+            <span class="info-value">
+              {{ trainName }}
+              @if (trainNumber) {
+                <span class="info-sub">Номер поїзда: {{ trainNumber }}</span>
+              }
+            </span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Номер маршруту</span>
+            <span class="info-value">{{ routeNumber || '—' }}</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Вагон</span>
+            <span class="info-value">{{ wagonNumber || '—' }}</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Місце</span>
+            <span class="info-value">{{ seat || 'Не обрано' }}</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Дата</span>
+            <span class="info-value">{{ date || '—' }}</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Ціна</span>
+            <span class="info-value price-value">{{ price }}₴</span>
+          </div>
+        </div>
+
+        @if (paypalError) {
+          <p class="error-msg">{{ paypalError }}</p>
+        }
+
+        <div id="paypal-button-container"></div>
+
+        <button class="btn-back" (click)="goBack()">← Назад</button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,37 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+
+.step {
+  color: rgba(255, 255, 255, 0.4);
+
+  &.done {
+    color: #f5c518;
+  }
+
+  &.active {
+    color: #f5c518;
+    font-weight: 700;
+  }
+}
+
+.step.clickable {
+  cursor: pointer;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.step-arrow {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}

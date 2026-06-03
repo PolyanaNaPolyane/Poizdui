@@ -1,0 +1,14 @@
+@page
+@model Poizdui.IdentityServer.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Вихід";
+}
+
+<div class="auth-card">
+    <h1>Ви вийшли</h1>
+    <p class="subtitle">Дякуємо за використання POIZDUI' UA</p>
+
+    <p class="auth-redirect" style="margin-top: 0;">
+        <a asp-page="/Account/Login">Увійти знову</a>
+    </p>
+</div>

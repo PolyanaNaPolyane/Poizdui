@@ -1,0 +1,41 @@
+<button class="chat-fab" (click)="toggle()" [attr.aria-expanded]="isOpen">
+  <img src="logo.png" alt="AI" class="fab-icon" />
+</button>
+
+@if (isOpen) {
+  <div class="chat-panel">
+    <div class="chat-header">
+      <span class="chat-title">AI-помічник</span>
+      <button class="chat-close" (click)="toggle()">✕</button>
+    </div>
+
+    <div class="chat-messages">
+      @if (messages.length === 0) {
+        <p class="chat-empty">Привіт! Запитай мене про маршрути або бронювання квитків 🚂</p>
+      }
+      @for (msg of messages; track $index) {
+        <div class="chat-msg" [class.chat-msg--user]="msg.role === 'user'" [class.chat-msg--assistant]="msg.role === 'assistant'">
+          {{ msg.content }}
+        </div>
+      }
+      @if (loading) {
+        <div class="chat-msg chat-msg--assistant chat-msg--loading">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      }
+      <div #messagesEnd></div>
+    </div>
+
+    <div class="chat-input-row">
+      <input
+        class="chat-input"
+        type="text"
+        placeholder="Запитайте про маршрути..."
+        [(ngModel)]="input"
+        (keydown.enter)="send()"
+        [disabled]="loading"
+      />
+      <button class="chat-send" (click)="send()" [disabled]="loading">➤</button>
+    </div>
+  </div>
+}

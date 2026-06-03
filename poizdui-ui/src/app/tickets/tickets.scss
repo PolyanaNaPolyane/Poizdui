@@ -1,0 +1,32 @@
+.tickets-page {
+  min-height: calc(100vh - 64px);
+  padding: 2.5rem 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2rem;
+}
+
+.loading-text,
+.error-text,
+.empty-text {
+  text-align: center;
+  color: #6b7280;
+  font-size: 1rem;
+  padding: 3rem 0;
+}
+
+.error-text {
+  color: #dc2626;
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}

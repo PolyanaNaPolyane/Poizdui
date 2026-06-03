@@ -1,0 +1,61 @@
+<div class="platzkart-map">
+  <div class="map-row">
+    <div class="service-zone service-zone--wc" title="Туалет">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+      </svg>
+    </div>
+
+    <div class="main-area">
+      <div class="compartments-grid">
+        @for (comp of compartments; track comp.index) {
+          <div class="compartment">
+            <div class="comp-row">
+              @for (n of comp.upper; track n) {
+                <button class="seat"
+                  [class.occupied]="isOccupied(n)"
+                  [class.selected]="!isOccupied(n) && n === selectedSeat"
+                  [disabled]="isOccupied(n)"
+                  (click)="select(n)">{{ n }}</button>
+              }
+            </div>
+            <div class="comp-row">
+              @for (n of comp.lower; track n) {
+                <button class="seat"
+                  [class.occupied]="isOccupied(n)"
+                  [class.selected]="!isOccupied(n) && n === selectedSeat"
+                  [disabled]="isOccupied(n)"
+                  (click)="select(n)">{{ n }}</button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="aisle-strip"></div>
+
+      <div class="side-berths">
+        @for (comp of compartmentsReversed; track comp.index) {
+          <div class="side-pair">
+            <button class="seat"
+              [class.occupied]="isOccupied(comp.sideUpper)"
+              [class.selected]="!isOccupied(comp.sideUpper) && comp.sideUpper === selectedSeat"
+              [disabled]="isOccupied(comp.sideUpper)"
+              (click)="select(comp.sideUpper)">{{ comp.sideUpper }}</button>
+            <button class="seat"
+              [class.occupied]="isOccupied(comp.sideLower)"
+              [class.selected]="!isOccupied(comp.sideLower) && comp.sideLower === selectedSeat"
+              [disabled]="isOccupied(comp.sideLower)"
+              (click)="select(comp.sideLower)">{{ comp.sideLower }}</button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="service-zone service-zone--wc" title="Туалет">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+      </svg>
+    </div>
+  </div>
+</div>

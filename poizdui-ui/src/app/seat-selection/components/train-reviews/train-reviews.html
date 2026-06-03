@@ -1,0 +1,104 @@
+<div class="reviews-section">
+  <h3 class="reviews-title">Рейтинг потяга</h3>
+
+  @if (loading) {
+    <p class="reviews-loading">Завантаження відгуків...</p>
+  } @else if (error) {
+    <p class="reviews-empty">Не вдалося завантажити відгуки.</p>
+  } @else if (reviews.length === 0) {
+    <p class="reviews-empty">Відгуків ще немає.</p>
+  } @else {
+    <div class="overall-rating">
+      @for (s of stars(overallRating); track $index) {
+        <span class="star-wrap">
+          <span class="star-base">★</span>
+          <span class="star-overlay" [class.full]="s === 'full'" [class.half]="s === 'half'">★</span>
+        </span>
+      }
+      <span class="rating-num">{{ overallRating }}/5</span>
+    </div>
+
+    <div class="reviews-carousel">
+      <button class="carousel-btn carousel-btn--prev" (click)="scrollReviews(-1)" aria-label="Попередній">
+        <img src="rabbit-gray.png" class="carousel-rabbit" alt="←" />
+      </button>
+      <div class="reviews-list" #reviewsList>
+        @for (review of reviews; track review.id) {
+          <div class="review-card">
+            <div class="review-header">
+              <span class="reviewer-name">{{ review.userName }}</span>
+              <div class="review-stars">
+                @for (s of stars(review.rating); track $index) {
+                  <span class="star-wrap small">
+                    <span class="star-base">★</span>
+                    <span class="star-overlay" [class.full]="s === 'full'" [class.half]="s === 'half'">★</span>
+                  </span>
+                }
+              </div>
+            </div>
+            <div class="review-meta">
+              {{ review.createdAt | date:'dd.MM.yyyy' }} · Оцінка: {{ review.rating }}/5 · Вагон {{ review.trainCarNumber }}
+            </div>
+            <p class="review-comment">{{ review.comment }}</p>
+          </div>
+        }
+      </div>
+      <button class="carousel-btn" (click)="scrollReviews(1)" aria-label="Наступний">
+        <img src="rabbit-gray.png" class="carousel-rabbit" alt="→" />
+      </button>
+    </div>
+  }
+
+  @if (!loading) {
+    @if (isLoggedIn) {
+      <div class="review-form">
+        <h4 class="form-title">Залишити відгук</h4>
+
+        <div class="form-field">
+          <label class="form-label">Оцінка</label>
+          <div class="form-stars">
+            @for (n of formStars; track n) {
+              <span class="form-star" [class.active]="n <= formRating" (click)="setRating(n)">★</span>
+            }
+          </div>
+        </div>
+
+        @if (wagons.length) {
+          <div class="form-field">
+            <label class="form-label">Вагон</label>
+            <select class="form-select" [(ngModel)]="formWagonId">
+              @for (wagon of wagons; track wagon.id) {
+                <option [value]="wagon.id">Вагон {{ wagon.number }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <div class="form-field">
+          <label class="form-label">Коментар</label>
+          <textarea
+            class="form-textarea"
+            [(ngModel)]="formComment"
+            placeholder="Ваш відгук..."
+            rows="3">
+          </textarea>
+        </div>
+
+        @if (submitError) {
+          <p class="submit-error">{{ submitError }}</p>
+        }
+
+        <button
+          class="form-submit"
+          [disabled]="submitting || !formRating || !formComment.trim()"
+          (click)="submitReview()">
+          {{ submitting ? 'Відправка...' : 'Надіслати відгук' }}
+        </button>
+      </div>
+    } @else {
+      <p class="register-prompt">
+        Реєструйся щоб залишати та поширювати свої відгуки! 🐦
+      </p>
+    }
+  }
+</div>

@@ -1,0 +1,127 @@
+<div class="seating-map">
+  <div class="upper-section">
+    <div class="upper-spacer"></div>
+    <div class="pre-service-col">
+      <div class="strip">
+        @for (row of rows.slice(0, -1); track row.rowNum) {
+          @if (exists(row.rightD)) {
+            <button class="seat"
+              [class.occupied]="isOccupied(row.rightD)"
+              [class.selected]="!isOccupied(row.rightD) && row.rightD === selectedSeat"
+              [disabled]="isOccupied(row.rightD)"
+              (click)="select(row.rightD)">{{ row.rightD }}</button>
+          } @else {
+            <div class="seat-gap"></div>
+          }
+        }
+      </div>
+      <div class="strip">
+        @for (row of rows.slice(0, -1); track row.rowNum) {
+          @if (exists(row.rightC)) {
+            <button class="seat"
+              [class.occupied]="isOccupied(row.rightC)"
+              [class.selected]="!isOccupied(row.rightC) && row.rightC === selectedSeat"
+              [disabled]="isOccupied(row.rightC)"
+              (click)="select(row.rightC)">{{ row.rightC }}</button>
+          } @else {
+            <div class="seat-gap"></div>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="service-col"></div>
+
+    @if (lastRow) {
+      <div class="post-service-col">
+        @if (exists(lastRow.rightD)) {
+          <button class="seat"
+            [class.occupied]="isOccupied(lastRow.rightD)"
+            [class.selected]="!isOccupied(lastRow.rightD) && lastRow.rightD === selectedSeat"
+            [disabled]="isOccupied(lastRow.rightD)"
+            (click)="select(lastRow.rightD)">{{ lastRow.rightD }}</button>
+        }
+        @if (exists(lastRow.rightC)) {
+          <button class="seat"
+            [class.occupied]="isOccupied(lastRow.rightC)"
+            [class.selected]="!isOccupied(lastRow.rightC) && lastRow.rightC === selectedSeat"
+            [disabled]="isOccupied(lastRow.rightC)"
+            (click)="select(lastRow.rightC)">{{ lastRow.rightC }}</button>
+        }
+      </div>
+    }
+
+    <div class="service-zone service-zone--wc" title="Туалет">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="aisle-strip"></div>
+
+  <div class="lower-section">
+    <div class="service-zone service-zone--luggage" title="Багажне відділення">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7.53H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2M8 7.53v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12.53v.01"></path>
+      </svg>
+    </div>
+
+    @if (firstRow) {
+      <div class="pre-table-col">
+        @if (exists(firstRow.leftB)) {
+          <button class="seat"
+            [class.occupied]="isOccupied(firstRow.leftB)"
+            [class.selected]="!isOccupied(firstRow.leftB) && firstRow.leftB === selectedSeat"
+            [disabled]="isOccupied(firstRow.leftB)"
+            (click)="select(firstRow.leftB)">{{ firstRow.leftB }}</button>
+        }
+        @if (exists(firstRow.leftA)) {
+          <button class="seat"
+            [class.occupied]="isOccupied(firstRow.leftA)"
+            [class.selected]="!isOccupied(firstRow.leftA) && firstRow.leftA === selectedSeat"
+            [disabled]="isOccupied(firstRow.leftA)"
+            (click)="select(firstRow.leftA)">{{ firstRow.leftA }}</button>
+        }
+      </div>
+    }
+
+    <div class="table-zone" title="Столик"></div>
+
+    <div class="post-table-col">
+      <div class="strip">
+        @for (row of rows.slice(1); track row.rowNum) {
+          @if (exists(row.leftB)) {
+            <button class="seat"
+              [class.occupied]="isOccupied(row.leftB)"
+              [class.selected]="!isOccupied(row.leftB) && row.leftB === selectedSeat"
+              [disabled]="isOccupied(row.leftB)"
+              (click)="select(row.leftB)">{{ row.leftB }}</button>
+          } @else {
+            <div class="seat-gap"></div>
+          }
+        }
+      </div>
+      <div class="strip">
+        @for (row of rows.slice(1); track row.rowNum) {
+          @if (exists(row.leftA)) {
+            <button class="seat"
+              [class.occupied]="isOccupied(row.leftA)"
+              [class.selected]="!isOccupied(row.leftA) && row.leftA === selectedSeat"
+              [disabled]="isOccupied(row.leftA)"
+              (click)="select(row.leftA)">{{ row.leftA }}</button>
+          } @else {
+            <div class="seat-gap"></div>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="service-zone service-zone--wc" title="Туалет">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+      </svg>
+    </div>
+  </div>
+
+</div>

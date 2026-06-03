@@ -1,0 +1,31 @@
+<div class="results-page">
+
+  <app-stepper [activeStep]="0" />
+
+  <app-search-summary
+    [from]="from"
+    [to]="to"
+    [date]="date"
+    (changeRequested)="changeSearch()"
+  />
+
+  @if (loading) {
+    <div class="trains-loading">Завантаження поїздів…</div>
+  }
+
+  @if (error) {
+    <div class="trains-error">{{ error }}</div>
+  }
+
+  @if (!loading && !error) {
+    <div class="trains-list">
+      @for (train of trains; track train.id) {
+        <app-train-card [train]="train" (seatSelected)="selectSeat($event)" />
+      }
+      @if (trains.length === 0) {
+        <div class="trains-empty">Поїздів за вашим запитом не знайдено.</div>
+      }
+    </div>
+  }
+
+</div>

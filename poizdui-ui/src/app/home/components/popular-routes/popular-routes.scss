@@ -1,0 +1,90 @@
+:host {
+  display: contents;
+}
+
+.popular {
+  background: #1a2d5a;
+  padding: 3rem 2.5rem;
+}
+
+.section-header {
+  max-width: 1280px;
+  margin: 0 auto 1.75rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.routes-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.route-card {
+  background: #0d1b3e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.25rem 1.25rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: #e8b84b;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.route-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.route-city {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e8b84b;
+}
+
+.route-icon {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+}
+
+.route-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.route-duration {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.route-price {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+}

@@ -1,0 +1,34 @@
+<header class="site-header">
+  <a class="logo" routerLink="/">
+    <img src="logo.png" alt="POIZDUI' UA" class="logo-img" />
+    <div class="logo-text">
+      <span class="logo-name">POIZDUI' UA</span>
+      <span class="logo-sub">Railway tickets service</span>
+    </div>
+  </a>
+
+  <div class="header-actions">
+    @if (auth.isLoggedIn) {
+      <img src="rabbit.png" alt="" class="header-rabbit" />
+      <div class="avatar-wrapper">
+        <button class="avatar-btn" (click)="toggleDropdown()" [attr.aria-expanded]="dropdownOpen">
+          <span class="avatar-initials">{{ userInitials }}</span>
+        </button>
+
+        @if (dropdownOpen) {
+          <div class="dropdown-menu">
+            <span class="dropdown-user-name">{{ userName }}</span>
+            <hr class="dropdown-divider" />
+            <a class="dropdown-item" routerLink="/profile" (click)="dropdownOpen = false">Профіль</a>
+            <a class="dropdown-item" routerLink="/tickets" (click)="dropdownOpen = false">Квитки / Історія поїздок</a>
+            <hr class="dropdown-divider" />
+            <button class="dropdown-item danger" (click)="auth.logout()">Вийти</button>
+          </div>
+        }
+      </div>
+    } @else {
+      <img src="rabbit.png" alt="" class="header-rabbit" />
+      <button class="btn-header" (click)="auth.login()">Увійти</button>
+    }
+  </div>
+</header>

@@ -1,0 +1,13 @@
+<div class="summary-card">
+  <div class="summary-info">
+    <div class="summary-field">
+      <span class="summary-label">Маршрут</span>
+      <span class="summary-value">{{ from }} → {{ to }}</span>
+    </div>
+    <div class="summary-field">
+      <span class="summary-label">Дата</span>
+      <span class="summary-value">{{ date }}</span>
+    </div>
+  </div>
+  <button class="btn-change" (click)="changeRequested.emit()">Змінити пошук</button>
+</div>

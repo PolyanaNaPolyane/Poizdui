@@ -1,0 +1,15 @@
+<section class="faq-section" id="faq">
+  <h2 class="section-title">Поширені запитання</h2>
+
+  @for (item of items; track item.q; let i = $index) {
+    <div class="faq-item" [class.open]="openIndex === i" (click)="toggle(i)">
+      <div class="faq-question">
+        {{ item.q }}
+        <span class="faq-icon">{{ openIndex === i ? '−' : '+' }}</span>
+      </div>
+      @if (openIndex === i) {
+        <div class="faq-answer">{{ item.a }}</div>
+      }
+    </div>
+  }
+</section>

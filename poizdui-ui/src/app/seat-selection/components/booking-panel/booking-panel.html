@@ -1,0 +1,45 @@
+<div class="booking-panel">
+
+  <div class="panel-row">
+    <span class="panel-label">Обране місце</span>
+    <span class="panel-value seat-value" [class.selected]="selectedSeat !== null">
+      {{ selectedSeat !== null ? 'Місце ' + selectedSeat : 'Не обрано' }}
+    </span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="panel-row">
+    <span class="panel-label">Номер маршруту</span>
+    <span class="panel-value">{{ routeNumber || '—' }}</span>
+  </div>
+
+  <div class="panel-row">
+    <span class="panel-label">Номер вагона</span>
+    <span class="panel-value">{{ wagonLabel }}</span>
+  </div>
+
+  @if (wagonType) {
+    <div class="panel-row">
+      <span class="panel-label">Тип вагона</span>
+      <span class="panel-value">{{ wagonTypeLabel }}</span>
+    </div>
+  }
+
+  <div class="panel-row">
+    <span class="panel-label">Дата поїздки</span>
+    <span class="panel-value">{{ date || '—' }}</span>
+  </div>
+
+  <div class="panel-row">
+    <span class="panel-label">Ціна</span>
+    <span class="panel-value price">{{ price }}₴</span>
+  </div>
+
+  <button class="btn-proceed"
+    [disabled]="selectedSeat === null"
+    (click)="proceedClicked.emit()">
+    Перейти до пасажира
+  </button>
+
+</div>

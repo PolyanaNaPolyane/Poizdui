@@ -1,0 +1,388 @@
+<div class="moderator-full-page-wrapper no-scrollbar" [class.show-reviews-scrollbar]="activeTab !== 'trains' && activeTab !== 'routes' && activeTab !== 'analytics'" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f172a; z-index: 99999; overflow-y: auto; padding: 20px; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; color: #ffffff;">
+  <div class="moderator-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <h2 style="margin: 0;">Панель Модератора</h2>
+    
+    <button (click)="onLogout()" style="background-color: #e84118; color: white; border: none; padding: 10px 18px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: background 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+      Вийти
+    </button>
+  </div>
+
+  <hr style="border: 0; height: 1px; background: rgba(255, 255, 255, 0.2); margin-bottom: 20px;">
+
+  <div class="tabs-navigation" style="display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #2d3d60; padding-bottom: 10px; overflow-x: auto;">
+    <button (click)="activeTab = 'trains'; loadTrains();" 
+            [style.background-color]="activeTab === 'trains' ? '#2c3e6b' : 'transparent'"
+            [style.border-color]="activeTab === 'trains' ? '#00a8ff' : '#3b4f76'"
+            style="color: white; border: 1px solid; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: all 0.2s; white-space: nowrap;">
+      Поїзди та Вагони
+    </button>
+    <button (click)="activeTab = 'routes'; loadRoutes();" 
+            [style.background-color]="activeTab === 'routes' ? '#2c3e6b' : 'transparent'"
+            [style.border-color]="activeTab === 'routes' ? '#e1b12c' : '#3b4f76'"
+            style="color: white; border: 1px solid; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: all 0.2s; white-space: nowrap;">
+      Маршрути
+    </button>
+    <button (click)="activeTab = 'reviews'; loadReviews();" 
+            [style.background-color]="activeTab === 'reviews' ? '#2c3e6b' : 'transparent'"
+            [style.border-color]="activeTab === 'reviews' ? '#f5f6fa' : '#3b4f76'"
+            style="color: white; border: 1px solid; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: all 0.2s; white-space: nowrap;">
+      Модерація відгуків
+    </button>
+    <button (click)="activeTab = 'analytics'; loadAnalytics();" 
+            [style.background-color]="activeTab === 'analytics' ? '#2c3e6b' : 'transparent'"
+            [style.border-color]="activeTab === 'analytics' ? '#4cd137' : '#3b4f76'"
+            style="color: white; border: 1px solid; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: all 0.2s; white-space: nowrap;">
+      Топи аналітики
+    </button>
+  </div>
+
+  <div *ngIf="activeTab === 'trains'">
+    <div class="form-section" style="background: #1a263f; padding: 20px; border: 1px solid #2d3d60; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+      
+      <h3 *ngIf="!isTrainEditMode" style="color: #4cd137; margin-top: 0;">Додати новий поїзд у депо</h3>
+      <h3 *ngIf="isTrainEditMode" style="color: #00a8ff; margin-top: 0;">Редагувати параметри поїзда</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Код поїзда:</label>
+          <input type="text" [(ngModel)]="trainForm.code" placeholder="Напр. 074О або ІНТ-722" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box;">
+        </div>
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Тип поїзда:</label>
+          <select [(ngModel)]="trainForm.type" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box;">
+            <option value="Intercity">Інтерсіті</option>
+            <option value="NightExpress">Нічний Експрес</option>
+            <option value="Flagship">Фірмовий (Флагман)</option>
+            <option value="Regular">Звичайний пасажирський</option>
+          </select>
+        </div>
+      </div>
+
+      <button (click)="onSaveTrain()" [style.background-color]="isTrainEditMode ? '#00a8ff' : '#4cd137'" style="color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: background 0.2s;">
+        {{ isTrainEditMode ? 'Зберегти зміни поїзда' : 'Зареєструвати поїзд' }}
+      </button>
+
+      <button *ngIf="isTrainEditMode" (click)="resetTrainForm()" style="background-color: #718093; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; margin-left: 10px; font-weight: bold;">
+        Скасувати
+      </button>
+    </div>
+
+    <h3 style="color: #f5f6fa;">Список рухомого складу та управління місцями</h3>
+    <div class="trains-table-container" style="max-height: 450px; overflow-y: auto; border: 1px solid #2d3d60; border-radius: 8px; background: #1a263f; box-shadow: 0 4px 6px rgba(0,0,0,0.2); margin-bottom: 30px;">
+  
+      <table *ngIf="trains.length > 0" style="width: 100%; border-collapse: collapse; background: transparent; margin: 0;">
+        <thead>
+          <tr style="background-color: #2c3e6b; color: #f5f6fa; text-align: left;">
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Код поїзда</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Тип поїзда</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; text-align: center; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Дії (Керування складом)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let train of trains">
+            <tr style="border-bottom: 1px solid #2d3d60;">
+              <td style="padding: 12px 15px;">
+                <strong style="color: #00a8ff; cursor: pointer;" (click)="toggleTrainWagons(train.id)">
+                  {{ train.code || train.Code }} 
+                  <span style="font-size: 11px; color: #7f8fa6;">(Вагонів: {{ train.trainCars?.length || 0 }}) 🔽</span>
+                </strong>
+              </td>
+              <td style="padding: 12px 15px; color: #dcdde1;">
+                {{ trainTypeTranslation[train.type || train.Type] || train.type || train.Type }}
+              </td>
+              <td style="padding: 12px 15px; text-align: center;">
+                <button (click)="onPrepareCarriage(train)" style="background-color: #4cd137; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; margin-right: 8px; font-weight: bold;">
+                  + Причепити вагон
+                </button>
+                
+                <button (click)="onEditTrain(train)" style="background-color: #e1b12c; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; margin-right: 8px; font-weight: bold;">
+                  Редагувати
+                </button>
+
+                <button (click)="onDeleteTrain(train)" style="background-color: #e84118; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                  Списати поїзд
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="expandedTrainId === train.id" style="background: #111a2e;">
+              <td colspan="3" style="padding: 15px 30px;">
+                <h4 style="margin: 0 0 10px 0; color: #a4b0be; font-size: 14px;">Склад вагонів потяга {{ train.code || train.Code }}:</h4>
+                
+                <table *ngIf="train.trainCars && train.trainCars.length > 0" style="width: 100%; border-collapse: collapse; background: #0f172a; border-radius: 4px;">
+                  <thead>
+                    <tr style="color: #7f8fa6; text-align: left; font-size: 13px; border-bottom: 1px solid #2d3d60;">
+                      <th style="padding: 8px;">№ Вагона</th>
+                      <th style="padding: 8px;">Тип вагона</th>
+                      <th style="padding: 8px;">Місткість (місць)</th>
+                      <th style="padding: 8px; text-align: center;">Дії</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let car of train.trainCars" style="border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px;">
+                      <td style="padding: 8px; color: white; font-weight: bold;">Вагон №{{ car.number }}</td>
+                      <td style="padding: 8px; color: #e1b12c;">
+                        {{ carTypeTranslation[car.type] || car.type }}
+                      </td>
+                      <td style="padding: 8px; color: #4cd137;">{{ car.totalSeats }} місць</td>
+                      <td style="padding: 8px; text-align: center;">
+                        <button (click)="onEditCarriage(train.id, car)" style="background: #e1b12c; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; margin-right: 5px; font-size: 11px;">
+                          Редагувати
+                        </button>
+                        <button (click)="onDeleteCarriage(train, car)" style="background: #e84118; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;">
+                          Відчепити
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div *ngIf="!train.trainCars || train.trainCars.length === 0" style="color: #7f8fa6; font-style: italic; font-size: 13px;">
+                  У цього потяга ще немає сформованих вагонів.
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div *ngIf="trains.length === 0" style="color: #7f8fa6; margin-top: 15px; font-style: italic;">
+      Поїзди завантажуються або відсутні в БД...
+    </div>
+
+    <div *ngIf="activeTrainIdForCarriage" style="position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:999999;">
+      <div style="background: #1a263f; padding: 25px; border: 2px solid #3b4f76; border-radius: 8px; width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+        <h3 style="color: #00a8ff; margin-top:0; margin-bottom: 20px;">
+          {{ isCarriageEditMode ? 'Редагування вагона' : 'Конфігурація вагона & місткості місць' }}
+        </h3>
+        
+        <div style="margin-bottom: 15px;">
+          <label style="color: #a4b0be; font-size:14px; display:block; margin-bottom:5px;">Порядковий номер вагона:</label>
+          <input type="number" [(ngModel)]="carriageForm.number" name="carriageNumber" [disabled]="true" style="width:100%; padding:8px; background:#0f172a; border:1px solid #3b4f76; border-radius:4px; color:#a4b0be; cursor: not-allowed;">
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="color: #a4b0be; font-size:14px; display:block; margin-bottom:5px;">Тип вагона:</label>
+          <select [(ngModel)]="carriageForm.type" name="carriageType" style="width:100%; padding:8px; background:#0f172a; border:1px solid #3b4f76; border-radius:4px; color:white;">
+            <option value="Coupe">Coupe (Купе)</option>
+            <option value="Platzkart">Platzkart (Плацкарт)</option>
+            <option value="Lux">Lux (Люкс)</option>
+            <option value="Seating">Seating (Сидячий)</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 25px;">
+          <label style="color: #a4b0be; font-size:14px; display:block; margin-bottom:5px;">Кількість місць:</label>
+          <input type="number" [(ngModel)]="carriageForm.totalSeats" name="totalSeats" style="width:100%; padding:8px; background:#0f172a; border:1px solid #3b4f76; border-radius:4px; color:white;">
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button (click)="closeCarriageModal()" style="background:#718093; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-weight:bold;">Скасувати</button>
+          <button (click)="onSaveCarriage()" style="background:#00a8ff; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            {{ isCarriageEditMode ? 'Зберегти зміни' : 'Зберегти склад' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'routes'">
+    <div class="form-section" style="background: #1a263f; padding: 20px; border: 1px solid #2d3d60; border-radius: 8px; margin-bottom: 30px;">
+      <h3 *ngIf="!isRouteEditMode" style="color: #e1b12c; margin-top: 0;">Створити новий залізничний шлях</h3>
+      <h3 *ngIf="isRouteEditMode" style="color: #00a8ff; margin-top: 0;">Редагування конфігурації шляху</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
+        
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Станція відправлення:</label>
+          <select [(ngModel)]="routeForm.originStationId" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box; height: 37px;">
+            <option value="">-- Оберіть станцію відправлення --</option>
+            <option *ngFor="let station of stations" [value]="station.id || station.Id">
+              {{ station.name || station.Name }} ({{ station.city || station.City }})
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Станція прибуття:</label>
+          <select [(ngModel)]="routeForm.destinationStationId" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box; height: 37px;">
+            <option value="">-- Оберіть станцію прибуття --</option>
+            <option *ngFor="let station of stations" [value]="station.id || station.Id">
+              {{ station.name || station.Name }} ({{ station.city || station.City }})
+            </option>
+          </select>
+        </div>
+
+        <div style="display: none;">
+          <input type="number" [(ngModel)]="routeForm.basePrice">
+        </div>
+
+      </div>
+
+      <button (click)="onSaveRoute()" [style.background-color]="isRouteEditMode ? '#00a8ff' : '#e1b12c'" style="color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+        {{ isRouteEditMode ? 'Зберегти зміни шляху' : 'Затвердити новий маршрут' }}
+      </button>
+      <button *ngIf="isRouteEditMode" (click)="resetRouteForm()" style="background-color: #718093; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; margin-left: 10px; font-weight: bold;">
+        Скасувати
+      </button>
+    </div>
+
+    <h3 style="color: #f5f6fa;">Діючі залізничні маршрути</h3>
+
+    <div class="routes-table-container" style="max-height: 450px; overflow-y: auto; border: 1px solid #2d3d60; border-radius: 8px; background: #1a263f; box-shadow: 0 4px 6px rgba(0,0,0,0.2); margin-bottom: 30px;">
+      
+      <table *ngIf="routes.length > 0" style="width: 100%; border-collapse: collapse; background: transparent; margin: 0;">
+        <thead>
+          <tr style="background-color: #2c3e6b; color: #f5f6fa; text-align: left;">
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 1;">Звідки (Місто / Станція)</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 1;">Куди (Місто / Станція)</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 1;">Номер маршруту</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; text-align: center; position: sticky; top: 0; background-color: #2c3e6b; z-index: 1;">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let route of routes" style="border-bottom: 1px solid #2d3d60; transition: background 0.2s;">
+            
+            <td style="padding: 12px 15px; font-weight: bold; color: #00a8ff;">
+              {{ route.originCity || route.OriginCity }} — 
+              <span style="color: #a4b0be; font-weight: normal; font-size: 13px;">
+                {{ route.originStationName || route.OriginStationName }}
+              </span>
+            </td>
+            
+            <td style="padding: 12px 15px; font-weight: bold; color: #4cd137;">
+              {{ route.destinationCity || route.DestinationCity }} — 
+              <span style="color: #a4b0be; font-weight: normal; font-size: 13px;">
+                {{ route.destinationStationName || route.DestinationStationName }}
+              </span>
+            </td>
+            
+            <td style="padding: 12px 15px; color: #e1b12c; font-weight: bold;">
+              Маршрут №{{ route.routeNumber || route.RouteNumber }}
+            </td>
+
+            <td style="padding: 12px 15px; text-align: center;">
+              <button (click)="onEditRoute(route)" style="background-color: #e1b12c; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; margin-right: 8px; font-weight: bold; transition: background 0.2s;">
+                Редагувати
+              </button>
+              <button (click)="onDeleteRoute(route.id || route.Id)" style="background-color: #e84118; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: background 0.2s;">
+                Видалити
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="routes.length === 0" style="color: #7f8fa6; margin-top: 15px; font-style: italic;">
+      Маршрути відсутні в системі...
+    </div>
+  </div>
+
+
+  <div *ngIf="activeTab === 'reviews'">
+    <div class="filters-section" style="background: #1a263f; padding: 15px; border: 1px solid #2d3d60; border-radius: 8px; margin-bottom: 25px; display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end;">
+      <div>
+        <label style="color: #a4b0be; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">Сортування результатів:</label>
+        <select [(ngModel)]="reviewFilters.sortBy" (change)="loadReviews()" style="padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; width: 180px;">
+          <option value="date_desc">Спочатку нові</option>
+          <option value="rating_desc">Рейтинг: Високий</option>
+          <option value="rating_asc">Рейтинг: Низький</option>
+        </select>
+      </div>
+      <div>
+        <label style="color: #a4b0be; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">Пошук за кодом поїзда:</label>
+        <input type="text" [(ngModel)]="reviewFilters.routeFilter" (input)="loadReviews()" placeholder="Введіть код..." style="padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; width: 180px;">
+      </div>
+      <div>
+        <label style="color: #a4b0be; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">Фільтр оцінки:</label>
+        <select [(ngModel)]="reviewFilters.ratingFilter" (change)="loadReviews()" style="padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; width: 140px;">
+          <option [ngValue]="null">Усі оцінки</option>
+          <option [ngValue]="5">5 зірок</option>
+          <option [ngValue]="4">4 зірки</option>
+          <option [ngValue]="3">3 зірки</option>
+          <option [ngValue]="2">2 зірки</option>
+          <option [ngValue]="1">1 зірка</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="color: #f5f6fa; margin-bottom: 20px;">Потік відгуків пасажирів для перевірки</h3>
+    <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+      <div *ngFor="let rev of reviews" style="background: #1a263f; border: 1px solid #2d3d60; border-radius: 8px; padding: 15px; position: relative; box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+          <div>
+            <span style="color: #00a8ff; font-weight: bold;">{{ rev.userEmail }}</span>
+            <span style="color: #7f8fa6; font-size: 13px; margin-left: 15px;">{{ rev.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+          </div>
+          <span style="background: #0f172a; color: #e1b12c; border: 1px solid #3b4f76; padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: bold;">
+            Поїзд: {{ rev.trainName }}
+          </span>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <span *ngFor="let star of [1,2,3,4,5]" [style.color]="star <= rev.rating ? '#e1b12c' : '#485460'" style="font-size: 18px; margin-right: 2px;">★</span>
+        </div>
+
+        <p style="color: #dcdde1; margin: 0; line-height: 1.5; font-style: italic; background: #0f172a; padding: 10px; border-radius: 4px; border: 1px solid #2d3d60;">
+          "{{ rev.comment }}"
+        </p>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+          <button (click)="onDeleteReview(rev)" style="background: #e84118; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 12px;">
+            Усунути відгук
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="reviews.length === 0" style="color: #7f8fa6; font-style: italic; padding: 20px; text-align: center; background: #1a263f; border-radius: 8px; border: 1px solid #2d3d60;">
+        Жодного відгуку за вибраними параметрами не знайдено.
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'analytics'">
+    <h3 style="color: #f5f6fa; margin-bottom: 25px;">Зведений рейтинг рухомого складу на основі оцінок</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+      
+      <div style="background: #1a263f; border: 1px solid #2d3d60; border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+        <h4 style="color: #4cd137; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid rgba(76, 209, 55, 0.3); padding-bottom: 8px; font-size: 16px;">
+          ТОП-5 НАЙКРАЩИХ НАПРЯМКІВ
+        </h4>
+        <ul *ngIf="topPositiveTrains.length > 0" style="list-style: none; padding: 0; margin: 0;">
+          <li *ngFor="let item of topPositiveTrains; let i = index" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <div>
+              <span style="color: #4cd137; font-weight: bold; margin-right: 10px;">#{{ i + 1 }}</span>
+              <span style="font-weight: bold; color: white;">Поїзд {{ item.trainName }}</span>
+            </div>
+            <span style="background: #1e272e; color: #4cd137; border: 1px solid #4cd137; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 14px;">
+              ★ {{ item.averageRating | number:'1.1-2' }}
+            </span>
+          </li>
+        </ul>
+        <div *ngIf="topPositiveTrains.length === 0" style="color: #7f8fa6; font-style: italic; font-size: 14px;">Збір метрик...</div>
+      </div>
+
+      <div style="background: #1a263f; border: 1px solid #2d3d60; border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+        <h4 style="color: #e84118; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid rgba(232, 65, 24, 0.3); padding-bottom: 8px; font-size: 16px;">
+          ТОП-5 НАЙГІРШИХ НАПРЯМКІВ
+        </h4>
+        <ul *ngIf="topNegativeTrains.length > 0" style="list-style: none; padding: 0; margin: 0;">
+          <li *ngFor="let item of topNegativeTrains; let i = index" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <div>
+              <span style="color: #e84118; font-weight: bold; margin-right: 10px;">#{{ i + 1 }}</span>
+              <span style="font-weight: bold; color: white;">Поїзд {{ item.trainName }}</span>
+            </div>
+            <span style="background: #1e272e; color: #e84118; border: 1px solid #e84118; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 14px;">
+              ★ {{ item.averageRating | number:'1.1-2' }}
+            </span>
+          </li>
+        </ul>
+        <div *ngIf="topNegativeTrains.length === 0" style="color: #7f8fa6; font-style: italic; font-size: 14px;">Збір метрик...</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

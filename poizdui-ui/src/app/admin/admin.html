@@ -1,0 +1,135 @@
+<div class="admin-full-page-wrapper" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f172a; z-index: 99999; overflow-y: auto; padding: 20px; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; color: #ffffff;">
+  
+  <div class="admin-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <h2 style="margin: 0;">Панель Адміністратора</h2>
+    
+    <button (click)="onLogout()" style="background-color: #e84118; color: white; border: none; padding: 10px 18px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: background 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+      Вийти
+    </button>
+  </div>
+
+  <hr style="border: 0; height: 1px; background: rgba(255, 255, 255, 0.2); margin-bottom: 20px;">
+
+  <div class="tabs-navigation" style="display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #2d3d60; padding-bottom: 10px;">
+    <button (click)="activeTab = 'users'" 
+            [style.background-color]="activeTab === 'users' ? '#2c3e6b' : 'transparent'"
+            [style.border-color]="activeTab === 'users' ? '#00a8ff' : '#3b4f76'"
+            style="color: white; border: 1px solid; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: all 0.2s;">
+      Керування користувачами
+    </button>
+    <button (click)="activeTab = 'stats'" 
+            [style.background-color]="activeTab === 'stats' ? '#2c3e6b' : 'transparent'"
+            [style.border-color]="activeTab === 'stats' ? '#4cd137' : '#3b4f76'"
+            style="color: white; border: 1px solid; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: all 0.2s;">
+      Аналітика маршрутів
+    </button>
+  </div>
+
+  <div *ngIf="activeTab === 'users'">
+    <div class="user-form-section" style="background: #1a263f; padding: 20px; border: 1px solid #2d3d60; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+      <h3 *ngIf="!isEditMode" style="color: #4cd137; margin-top: 0;">Створити нового користувача</h3>
+      <h3 *ngIf="isEditMode" style="color: #00a8ff; margin-top: 0;">Редагувати користувача: {{ selectedUser?.email }}</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Прізвище:</label>
+          <input type="text" [(ngModel)]="userForm.lastName" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box;">
+        </div>
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Ім'я:</label>
+          <input type="text" [(ngModel)]="userForm.firstName" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box;">
+        </div>
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Email:</label>
+          <input type="email" [(ngModel)]="userForm.email" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box;">
+        </div>
+        <div>
+          <label style="color: #a4b0be; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 5px;">Пароль:</label>
+          <input type="password" [(ngModel)]="userForm.password" [placeholder]="isEditMode ? 'Залишіть пустим' : 'Введіть пароль'" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #3b4f76; border-radius: 4px; color: white; box-sizing: border-box;">
+        </div>
+      </div>
+
+      <button (click)="onSaveUser()" style="background-color: #4cd137; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: background 0.2s;">
+        {{ isEditMode ? 'Зберегти зміни' : 'Зареєструвати користувача' }}
+      </button>
+      <button *ngIf="isEditMode" (click)="onCancelEdit()" style="background-color: #718093; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; margin-left: 10px; font-weight: bold;">
+        Скасувати
+      </button>
+    </div>
+
+    <h3 style="color: #f5f6fa;">Список користувачів системи</h3>
+    
+    <div class="users-table-container" style="max-height: 450px; overflow-y: auto; border: 1px solid #2d3d60; border-radius: 8px; background: #1a263f; box-shadow: 0 4px 6px rgba(0,0,0,0.2); margin-bottom: 30px;">
+      
+      <table *ngIf="users.length > 0" style="width: 100%; border-collapse: collapse; background: transparent; margin: 0;">
+        <thead>
+          <tr style="background-color: #2c3e6b; color: #f5f6fa; text-align: left;">
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Прізвище</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Ім'я</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Email (Логін)</th>
+            <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; text-align: center; position: sticky; top: 0; background-color: #2c3e6b; z-index: 2;">Дії (Керування)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users" style="border-bottom: 1px solid #2d3d60; transition: background 0.2s;">
+            <td style="padding: 12px 15px;"><strong>{{ user.lastName }}</strong></td>
+            <td style="padding: 12px 15px; color: #dcdde1;">{{ user.firstName }}</td>
+            <td style="padding: 12px 15px;">
+              <code style="background: #0f172a; color: #00a8ff; padding: 4px 8px; border-radius: 4px; border: 1px solid #2d3d60;">{{ user.email }}</code>
+            </td>
+            <td style="padding: 12px 15px; text-align: center;">
+              <button (click)="onEditUser(user)" style="background-color: #e1b12c; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; margin-right: 8px; font-weight: bold;">
+                Редагувати
+              </button>
+              <button (click)="onDeleteUser(user)" style="background-color: #e84118; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                Видалити
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="users.length === 0" style="color: #7f8fa6; margin-top: 15px; font-style: italic;">
+      Користувачі завантажуються або відсутні в БД...
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'stats'" class="statistics-section">
+    <h3 style="color: #f5f6fa; margin-bottom: 5px;">Аналітика куплених квитків по маршрутах</h3>
+
+    <table *ngIf="statistics.length > 0" style="width: 100%; border-collapse: collapse; background: #1a263f; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.2); border: 1px solid #2d3d60;">
+      <thead>
+        <tr style="background-color: #1e272e; color: #f5f6fa; text-align: left;">
+          <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76;">Маршрут (Станція відправлення)</th>
+          <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76;">Напрямок (Станція прибуття)</th>
+          <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; text-align: center;">Куплено квитків</th>
+          <th style="padding: 12px 15px; border-bottom: 1px solid #3b4f76; text-align: right;">Загальний дохід</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let stat of statistics" style="border-bottom: 1px solid #2d3d60; transition: background 0.2s;">
+          <td style="padding: 12px 15px; font-weight: bold; color: #00a8ff;">
+            {{ stat.from }}
+          </td>
+          <td style="padding: 12px 15px; font-weight: bold; color: #4cd137;">
+            {{ stat.to }}
+          </td>
+          <td style="padding: 12px 15px; text-align: center;">
+            <span style="background: #2f3542; color: #f5f6fa; padding: 4px 12px; border-radius: 20px; font-weight: bold; border: 1px solid #485460;">
+              {{ stat.ticketsCount }} шт.
+            </span>
+          </td>
+          <td style="padding: 12px 15px; text-align: right; font-weight: bold; color: #e1b12c; font-size: 16px;">
+            {{ stat.totalEarnings }} грн
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="statistics.length === 0" style="background: #1a263f; padding: 20px; border: 1px solid #2d3d60; border-radius: 8px; text-align: center; color: #7f8fa6; font-style: italic;">
+      Наразі немає даних про куплені квитки. Як тільки пасажири здійснять перші оплати, статистика відобразиться тут.
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,70 @@
+.booking-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  color: #0d1b3e;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.panel-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.panel-value {
+  font-size: 14px;
+  font-weight: 600;
+
+  &.seat-value {
+    font-size: 16px;
+    color: #aaa;
+
+    &.selected {
+      color: #0d1b3e;
+    }
+  }
+
+  &.price {
+    font-size: 20px;
+    font-weight: 800;
+  }
+}
+
+.divider {
+  height: 1px;
+  background: #eee;
+  margin: 4px 0;
+}
+
+.btn-proceed {
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px;
+  background: #0d1b3e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background: #162850;
+  }
+}

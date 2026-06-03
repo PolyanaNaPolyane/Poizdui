@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_blue">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <!-- HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="22dp">
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/logo_dark_rounded_header"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/poizdui_logo" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="180dp"
+                    android:layout_height="38dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitStart"
+                    android:src="@drawable/poizdui_logo_header" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Railway tickets service"
+                    android:textColor="@color/white"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/montserrat_regular" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/buttonHeaderLogin"
+                android:layout_width="82dp"
+                android:layout_height="42dp"
+                android:background="@drawable/button_outline"
+                android:text="Увійти"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:fontFamily="@font/montserrat_semibold" />
+        </LinearLayout>
+
+        <!-- STEPS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:id="@+id/stepTrain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Поїзд"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/montserrat_bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  >  "
+                android:textColor="@color/light_gray"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/stepSeats"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Місця"
+                android:textColor="@color/accent_yellow"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/montserrat_bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  >  "
+                android:textColor="@color/light_gray"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/stepPassenger"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Пасажир"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/montserrat_bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  >  "
+                android:textColor="@color/light_gray"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/stepPayment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Оплата"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/montserrat_bold" />
+
+        </LinearLayout>
+
+        <!-- TRIP INFO CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_white_rounded"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:text="Маршрут"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textRoute"
+                android:text="Київ-Пас → Харків-Пас"
+                android:textColor="@color/dark_gray"
+                android:textSize="19sp"
+                android:layout_marginBottom="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Поїзд"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textTrainName"
+                android:text="Інтерсіті+ 721К"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_marginBottom="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Дата"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textTripDate"
+                android:text="20.03.2026"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_marginBottom="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Час"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textTripTime"
+                android:text="06:45 - 11:23"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- SEATS CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/card_white_rounded"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:text="Оберіть вагон"
+                android:textColor="@color/dark_gray"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <!-- WAGON BUTTONS -->
+            <!-- WAGON BUTTONS -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutWagonButtons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/wagon1"
+                        android:layout_width="100dp"
+                        android:layout_height="42dp"
+                        android:background="@drawable/button_blue_rounded"
+                        android:text="Вагон 1"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white" />
+
+                    <Button
+                        android:id="@+id/wagon2"
+                        android:layout_width="100dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/button_gray_rounded_login"
+                        android:text="Вагон 2"
+                        android:textAllCaps="false"
+                        android:textColor="@color/dark_gray" />
+
+                    <Button
+                        android:id="@+id/wagon3"
+                        android:layout_width="100dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/button_gray_rounded_login"
+                        android:text="Вагон 3"
+                        android:textAllCaps="false"
+                        android:textColor="@color/dark_gray" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Схема вагона"
+                android:textColor="@color/medium_gray"
+                android:textSize="15sp"
+                android:layout_marginTop="22dp" />
+
+            <!-- SEAT GRID -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:columnCount="4"
+                android:rowCount="14">
+
+                <Button android:id="@+id/seat1" android:text="1" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat2" android:text="2" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat3" android:text="3" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat4" android:text="4" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat5" android:text="5" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat6" android:text="6" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat7" android:text="7" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat8" android:text="8" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat9" android:text="9" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat10" android:text="10" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat11" android:text="11" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat12" android:text="12" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat13" android:text="13" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat14" android:text="14" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat15" android:text="15" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat16" android:text="16" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat17" android:text="17" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat18" android:text="18" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat19" android:text="19" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat20" android:text="20" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat21" android:text="21" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat22" android:text="22" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat23" android:text="23" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat24" android:text="24" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat25" android:text="25" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat26" android:text="26" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat27" android:text="27" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat28" android:text="28" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat29" android:text="29" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat30" android:text="30" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat31" android:text="31" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat32" android:text="32" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat33" android:text="33" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat34" android:text="34" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat35" android:text="35" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat36" android:text="36" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat37" android:text="37" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat38" android:text="38" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat39" android:text="39" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat40" android:text="40" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat41" android:text="41" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat42" android:text="42" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat43" android:text="43" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat44" android:text="44" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat45" android:text="45" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat46" android:text="46" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat47" android:text="47" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat48" android:text="48" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat49" android:text="49" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat50" android:text="50" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat51" android:text="51" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat52" android:text="52" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat53" android:text="53" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat54" android:text="54" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat55" android:text="55" style="@style/SeatFree"/>
+                <Button android:id="@+id/seat56" android:text="56" style="@style/SeatFree"/>
+
+            </GridLayout>
+
+            <!-- LEGEND -->
+            <!-- LEGEND -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Умовні позначки"
+                android:textColor="@color/dark_gray"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp" />
+
+            <!-- FREE -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp">
+
+                <View
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/seat_free" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Вільне місце"
+                    android:textColor="@color/dark_gray"
+                    android:textSize="14sp"
+                    android:layout_marginStart="10dp" />
+            </LinearLayout>
+
+            <!-- BUSY -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <View
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/seat_busy" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Зайняте місце"
+                    android:textColor="@color/dark_gray"
+                    android:textSize="14sp"
+                    android:layout_marginStart="10dp" />
+            </LinearLayout>
+
+            <!-- SELECTED -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <View
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/seat_selected" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Вибране місце"
+                    android:textColor="@color/dark_gray"
+                    android:textSize="14sp"
+                    android:layout_marginStart="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- SELECTED CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/card_white_rounded"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:text="Обране місце"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textSelectedSeat"
+                android:text="Не обрано"
+                android:textColor="@color/dark_gray"
+                android:textSize="20sp"
+                android:layout_marginBottom="18dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Номер маршруту"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textTrainNumber"
+                android:text="0888"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_marginBottom="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Номер вагона"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textWagonNumber"
+                android:text="Вагон 1"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_marginBottom="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Дата поїздки"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textSelectedTripDate"
+                android:text="20.03.2026"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_marginBottom="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:text="Ціна"
+                android:textColor="@color/medium_gray"
+                android:textSize="14sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textPrice"
+                android:text="610₴"
+                android:textColor="@color/dark_gray"
+                android:textSize="18sp"
+                android:layout_marginBottom="18dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/buttonGoPassenger"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="@drawable/button_blue_rounded"
+                android:text="Перейти до пасажира"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

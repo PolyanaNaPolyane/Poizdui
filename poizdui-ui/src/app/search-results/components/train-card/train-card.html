@@ -1,0 +1,39 @@
+<div class="train-card">
+  <div class="train-info">
+    <div class="train-field">
+      <span class="train-label">Поїзд</span>
+      <span class="train-name">{{ train.name }}</span>
+    </div>
+    <div class="train-field">
+      <span class="train-label">Тип поїзда</span>
+      <span class="train-type">{{ train.type }}</span>
+    </div>
+  </div>
+
+  <div class="train-times">
+    <div class="time-block">
+      <span class="time">{{ train.departure | date:'HH:mm' }}</span>
+      <span class="time-label">Відправлення</span>
+    </div>
+    <div class="time-divider">—</div>
+    <div class="time-block">
+      <span class="time">{{ train.arrival | date:'HH:mm' }}</span>
+      <span class="time-label">Прибуття</span>
+    </div>
+  </div>
+
+  <div class="train-seats">
+    <span class="seats-label">Доступність місць</span>
+    <span class="seats-count">{{ train.availableSeats }} місць</span>
+    <span class="seats-duration">{{ formatDuration(train.duration) }}</span>
+  </div>
+
+  <div class="train-action">
+    @if (train.minPrice === train.maxPrice) {
+      <span class="train-price">{{ train.minPrice }}₴</span>
+    } @else {
+      <span class="train-price">{{ train.minPrice }}₴ — {{ train.maxPrice }}₴</span>
+    }
+    <button class="btn-select" (click)="seatSelected.emit(train)">Обрати місце</button>
+  </div>
+</div>

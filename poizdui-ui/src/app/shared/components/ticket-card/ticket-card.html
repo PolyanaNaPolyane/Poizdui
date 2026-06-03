@@ -1,0 +1,45 @@
+<div class="ticket-card">
+  <div class="ticket-header">
+    <div class="route-info">
+      <span class="route-name">{{ ticket.from }} — {{ ticket.to }}</span>
+      <span class="route-times">
+        {{ formatTime(ticket.departureAt) }}
+        @if (ticket.arrivalAt) { – {{ formatTime(ticket.arrivalAt) }} }
+        , {{ formatDate(ticket.departureAt) }}
+      </span>
+      <span class="train-name">{{ ticket.trainName }}</span>
+    </div>
+    <div class="header-right">
+      <span class="badge badge-paid">Оплачено</span>
+      @if (qrCode) {
+        <img class="ticket-qr" [src]="qrCode" alt="QR код">
+      }
+    </div>
+  </div>
+
+  <div class="ticket-details">
+    <div class="detail-item">
+      <span class="detail-label">Поїзд</span>
+      <span class="detail-value">{{ ticket.trainName }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Вагон / місце</span>
+      <span class="detail-value">{{ ticket.wagonNumber }} / {{ ticket.seatNumber }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Номер маршруту</span>
+      <span class="detail-value">{{ ticket.routeNumber }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Ціна</span>
+      <span class="detail-value price">{{ ticket.price }}₴</span>
+    </div>
+  </div>
+
+  @if (showActions) {
+    <div class="ticket-actions">
+      <button class="btn btn-outline" (click)="downloadClicked.emit()">Завантажити PDF</button>
+      <button class="btn btn-outline" (click)="onGoogleWalletClick()">Додати в Google Wallet</button>
+    </div>
+  }
+</div>

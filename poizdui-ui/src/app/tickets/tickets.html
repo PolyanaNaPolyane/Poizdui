@@ -1,0 +1,23 @@
+<div class="tickets-page">
+  <h1 class="page-title">Мої квитки</h1>
+
+  @if (loading) {
+    <div class="loading-text">Завантаження...</div>
+  } @else if (error) {
+    <div class="error-text">Не вдалося завантажити квитки. Спробуйте пізніше.</div>
+  } @else if (tickets.length === 0) {
+    <div class="empty-text">У вас ще немає квитків.</div>
+  } @else {
+    <div class="tickets-list">
+      @for (ticket of tickets; track ticket.id) {
+        <app-ticket-card
+          [id]="'ticket-' + ticket.id"
+          [ticket]="ticket"
+          [qrCode]="qrCodes[ticket.id]"
+          (downloadClicked)="downloadPdf(ticket)"
+          (googleWalletClicked)="addToGoogleWallet(ticket)"
+        />
+      }
+    </div>
+  }
+</div>

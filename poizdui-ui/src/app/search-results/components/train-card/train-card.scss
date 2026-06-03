@@ -1,0 +1,129 @@
+.train-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 24px;
+  color: #0d1b3e;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+}
+
+.train-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.train-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.train-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.train-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.train-type {
+  font-size: 14px;
+  color: #444;
+}
+
+.train-times {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.time-label {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.time-divider {
+  font-size: 18px;
+  color: #bbb;
+  margin-top: -8px;
+}
+
+.train-seats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 110px;
+}
+
+.seats-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.seats-count {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.seats-duration {
+  font-size: 12px;
+  color: #888;
+}
+
+.train-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.train-price {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.btn-select {
+  background: #0d1b3e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #162850;
+  }
+}

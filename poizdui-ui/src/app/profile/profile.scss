@@ -1,0 +1,51 @@
+.profile-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: 3rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 360px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e0e4ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  color: #9aa0b5;
+}
+
+.avatar-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.profile-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a2340;
+  margin: 0;
+}
+
+.profile-email {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+}

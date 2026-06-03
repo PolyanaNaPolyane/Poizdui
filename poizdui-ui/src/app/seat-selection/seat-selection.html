@@ -1,0 +1,123 @@
+<div class="seat-selection-page">
+
+  <app-stepper [activeStep]="1" />
+
+  @if (train) {
+    <div class="trip-summary-bar">
+      <div class="summary-field">
+        <span class="s-label">Маршрут</span>
+        <span class="s-value">{{ from }} → {{ to }}</span>
+      </div>
+      <div class="summary-field">
+        <span class="s-label">Поїзд</span>
+        <span class="s-value">{{ train.name }}</span>
+      </div>
+      <div class="summary-field">
+        <span class="s-label">Дата</span>
+        <span class="s-value">{{ date }}</span>
+      </div>
+      <div class="summary-field">
+        <span class="s-label">Час</span>
+        <span class="s-value">{{ train.departure | date:'HH:mm' }} - {{ train.arrival | date:'HH:mm' }}</span>
+      </div>
+      <div class="summary-field">
+        <span class="s-label">Ціна</span>
+        <span class="s-value price">{{ selectedWagon?.price }}₴</span>
+      </div>
+    </div>
+  }
+
+  @if (!train) {
+    <div class="not-found">Потяг не знайдено. <a (click)="goBack()">Повернутися до пошуку</a></div>
+  }
+
+  @if (train) {
+    <div class="content-grid">
+
+      <div class="wagon-section">
+
+        <div class="wagon-tabs">
+          @for (wagon of train.wagons; track wagon.id; let i = $index) {
+            <button class="wagon-tab" [class.active]="i === selectedWagonIndex" (click)="selectWagon(i)">
+              Вагон {{ wagon.number }}
+              <span class="wagon-type-badge">{{ wagonTypeLabels[wagon.type] }}</span>
+            </button>
+          }
+        </div>
+
+        @if (selectedWagon) {
+          <div class="map-container">
+
+            @if (selectedWagon.type === 'platzkart') {
+              <app-platzkart-seat-map
+                [seats]="selectedWagon.seats"
+                [selectedSeat]="selectedSeat"
+                (seatSelected)="onSeatSelected($event)" />
+            }
+            @if (selectedWagon.type === 'coupe') {
+              <app-coupe-seat-map
+                [seats]="selectedWagon.seats"
+                [selectedSeat]="selectedSeat"
+                (seatSelected)="onSeatSelected($event)" />
+            }
+            @if (selectedWagon.type === 'lux') {
+              <app-lux-seat-map
+                [seats]="selectedWagon.seats"
+                [selectedSeat]="selectedSeat"
+                (seatSelected)="onSeatSelected($event)" />
+            }
+            @if (selectedWagon.type === 'seating') {
+              <app-seating-seat-map
+                [seats]="selectedWagon.seats"
+                [selectedSeat]="selectedSeat"
+                (seatSelected)="onSeatSelected($event)" />
+            }
+
+            <div class="legend">
+              <span class="legend-item">
+                <span class="legend-seat available">1</span> Вільне місце
+              </span>
+              <span class="legend-item">
+                <span class="legend-seat occupied">1</span> Зайняте місце
+              </span>
+              <span class="legend-item">
+                <span class="legend-seat selected">1</span> Вибране місце
+              </span>
+              <span class="legend-item">
+                <span class="legend-icon legend-icon--table"></span> Столик
+              </span>
+              <span class="legend-item">
+                <span class="legend-icon legend-icon--luggage">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 7.53H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2M8 7.53v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12.53v.01"></path>
+                  </svg>
+                </span> Місце для багажу
+              </span>
+              <span class="legend-item">
+                <span class="legend-icon legend-icon--wc">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+                  </svg>
+                </span> Туалет
+              </span>
+            </div>
+          </div>
+        }
+
+      </div>
+
+      <app-booking-panel
+        [selectedSeat]="selectedSeat"
+        [wagonNumber]="selectedWagon?.number ?? null"
+        [wagonType]="selectedWagon?.type ?? null"
+        [routeNumber]="train.route"
+        [date]="date"
+        [price]="selectedWagon?.price ?? 0"
+        (proceedClicked)="proceedToPassenger()" />
+
+    </div>
+
+    <app-train-reviews [trainId]="train.id" [wagons]="train.wagons" />
+  }
+
+</div>

@@ -1,0 +1,42 @@
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Нові квитки та рекомендації</div>
+    <h1 class="hero-title">Зручний сервіс пошуку та купівлі залізничних квитків</h1>
+    <p class="hero-desc">
+      Обирайте рейси, бронюйте місця, зберігайте квитки у смартфоні та
+      отримуйте сповіщення про найважливіші події!
+    </p>
+    <ul class="hero-features">
+      <li>Пошук і бронювання квитків</li>
+      <li>QR, PDF &amp; Google Wallet квитки</li>
+      <li>Відгуки та рейтинг</li>
+      <li>AI-рекомендації</li>
+      <li>Топ популярних напрямків</li>
+    </ul>
+  </div>
+
+  <div class="search-card">
+    <h2 class="search-title">Пошук квитків</h2>
+    <form [formGroup]="form" (ngSubmit)="search()">
+      <div class="form-group">
+        <label class="form-label">Звідки</label>
+        <input class="form-control" type="text" placeholder="Київ-Пасажирський" formControlName="from" />
+        @if (submitted && fromCtrl.invalid) {
+          <p class="form-error">Вкажіть станцію відправлення.</p>
+        }
+      </div>
+      <div class="form-group">
+        <label class="form-label">Куди</label>
+        <input class="form-control" type="text" placeholder="Харків-Пасажирський" formControlName="to" />
+        @if (submitted && toCtrl.invalid) {
+          <p class="form-error">Вкажіть станцію призначення.</p>
+        }
+      </div>
+      <div class="form-group">
+        <label class="form-label">Дата</label>
+        <input class="form-control" type="date" formControlName="date" [min]="today" />
+      </div>
+      <button class="btn-primary btn-block" type="submit">Знайти рейси</button>
+    </form>
+  </div>
+</section>

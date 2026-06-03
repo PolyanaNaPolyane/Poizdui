@@ -1,0 +1,47 @@
+<div class="coupe-map">
+  <div class="map-row">
+    <div class="service-zone service-zone--wc" title="Туалет">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+      </svg>
+    </div>
+
+    <div class="compartments-grid">
+      @for (comp of compartments; track comp.lowerLeft) {
+        <div class="compartment">
+          <div class="comp-row">
+            <button class="seat"
+              [class.occupied]="isOccupied(comp.upperLeft)"
+              [class.selected]="!isOccupied(comp.upperLeft) && comp.upperLeft === selectedSeat"
+              [disabled]="isOccupied(comp.upperLeft)"
+              (click)="select(comp.upperLeft)">{{ comp.upperLeft }}</button>
+            <button class="seat"
+              [class.occupied]="isOccupied(comp.upperRight)"
+              [class.selected]="!isOccupied(comp.upperRight) && comp.upperRight === selectedSeat"
+              [disabled]="isOccupied(comp.upperRight)"
+              (click)="select(comp.upperRight)">{{ comp.upperRight }}</button>
+          </div>
+          <div class="aisle-strip"></div>
+          <div class="comp-row">
+            <button class="seat"
+              [class.occupied]="isOccupied(comp.lowerLeft)"
+              [class.selected]="!isOccupied(comp.lowerLeft) && comp.lowerLeft === selectedSeat"
+              [disabled]="isOccupied(comp.lowerLeft)"
+              (click)="select(comp.lowerLeft)">{{ comp.lowerLeft }}</button>
+            <button class="seat"
+              [class.occupied]="isOccupied(comp.lowerRight)"
+              [class.selected]="!isOccupied(comp.lowerRight) && comp.lowerRight === selectedSeat"
+              [disabled]="isOccupied(comp.lowerRight)"
+              (click)="select(comp.lowerRight)">{{ comp.lowerRight }}</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="service-zone service-zone--wc" title="Туалет">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 22.908v-5l-1-1v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4l-1 1v5M17 7.908a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 22.908v-4h-2l2-6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1l2 6h-2v4"></path>
+      </svg>
+    </div>
+  </div>
+</div>

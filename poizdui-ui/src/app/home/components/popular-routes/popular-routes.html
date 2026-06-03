@@ -1,0 +1,22 @@
+<section class="popular">
+  <div class="section-header">
+    <h2 class="section-title">Популярні напрямки</h2>
+    <p class="section-sub">Найчастіше обирають користувачі</p>
+  </div>
+
+  <div class="routes-grid">
+    @for (route of routes; track route.from + '-' + route.to) {
+      <div class="route-card" (click)="select(route)">
+        <div class="route-arrow">
+          <span class="route-city">{{ route.from }}</span>
+          <span class="route-icon">→</span>
+          <span class="route-city">{{ route.to }}</span>
+        </div>
+        <div class="route-meta">
+          <span class="route-duration">тривалість: {{ route.duration }}</span>
+          <span class="route-price">ціна: від {{ route.price }} ₴</span>
+        </div>
+      </div>
+    }
+  </div>
+</section>
